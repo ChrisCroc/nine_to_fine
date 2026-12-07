@@ -85,7 +85,9 @@ end
 
 group :test do
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
-  gem "capybara"
+  # Chrome 158 rejects the "*" origin Capybara 3.40.0 clears on reset! (teamcapybara/capybara#2865).
+  # The fix is unreleased: pinned to its commit until 3.41 ships, then back to `gem "capybara"`.
+  gem "capybara", github: "teamcapybara/capybara", ref: "0a1a87bbcee0b1380e3aa547cabc062e35946fdb"
   gem "selenium-webdriver"
 end
 
